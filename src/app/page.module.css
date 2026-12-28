@@ -234,7 +234,7 @@
     height: min(35vw, 30rem, 58vh);
     margin: auto;
   }
-  .site[data-motion] .contact .art {
+  .site[data-motion] .portfolio .art {
     width: min(22rem, 40vh);
     height: min(17rem, 31vh);
   }
@@ -427,4 +427,132 @@
   margin-top: 0.25rem;
   line-height: 1.55;
   color: var(--copy);
+}
+
+.site .contact {
+  padding: clamp(1.75rem, 5vh, 4rem) 0;
+}
+.contact .copy {
+  width: min(100%, 34rem);
+}
+.contact .label {
+  margin-bottom: 0.75rem;
+}
+.contact h2 {
+  font-size: clamp(2.1rem, 5vw, 3.75rem);
+}
+.contact .link {
+  margin-top: 0.2rem;
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+  text-align: left;
+  color-scheme: dark;
+}
+
+.form label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 550;
+}
+
+.form label span {
+  color: var(--copy);
+  font-weight: 400;
+}
+.form .full,
+.actions {
+  grid-column: 1 / -1;
+}
+
+.form input,
+.form textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #6585af;
+  border-radius: 0.65rem;
+  color: inherit;
+  background: #0b2140ed;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.45;
+  scroll-margin-top: calc(var(--header) + 3rem);
+}
+
+.form textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+.form [aria-invalid='true'] {
+  border-color: #ffadad;
+}
+.error {
+  margin-top: 0.35rem;
+  color: #ffc5c2;
+  font-size: 0.875rem;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.actions p {
+  color: var(--copy);
+  font-size: 0.875rem;
+}
+
+.actions button {
+  flex: none;
+  min-height: 46px;
+  padding: 0.7rem 1.35rem;
+  border-radius: 99rem;
+  color: #071731;
+  background: white;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.93rem;
+  cursor: pointer;
+  scroll-margin-top: calc(var(--header) + 1rem);
+}
+
+.actions button span {
+  margin-left: 0.65rem;
+}
+.actions button:hover {
+  background: #dbeaff;
+}
+.actions button:disabled {
+  background: #c2d2ec;
+  cursor: wait;
+}
+
+.form :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+@media (max-width: 36rem) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+  }
+}
+
+@media (scripting: none) {
+  .form {
+    display: none;
+  }
 }
