@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+out/
+build/
+coverage/
+.vercel/
+
+# Generated files
+next-env.d.ts
+pnpm-lock.yaml
