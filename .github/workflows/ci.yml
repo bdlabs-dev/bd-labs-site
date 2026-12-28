@@ -41,3 +41,6 @@ jobs:
 
       - name: Build for production
         run: pnpm build
+
+      - name: Test contact delivery
+        run: pnpm test
