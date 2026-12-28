@@ -16,10 +16,22 @@ export default function LabField({ className }: { className: string }) {
     const context = canvas?.getContext('2d');
     const header = site?.querySelector('header');
     const about = document.getElementById('about');
+    const portfolio = document.getElementById('portfolio');
     const contact = document.getElementById('contact');
     const vortex = document.getElementById('vortex');
     const mark = document.getElementById('monogram');
-    if (!canvas || !site || !context || !header || !about || !contact || !vortex || !mark) return;
+    if (
+      !canvas ||
+      !site ||
+      !context ||
+      !header ||
+      !about ||
+      !portfolio ||
+      !contact ||
+      !vortex ||
+      !mark
+    )
+      return;
 
     const draw = createField(context);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -47,22 +59,31 @@ export default function LabField({ className }: { className: string }) {
       }
 
       // Measure the native anchor destinations, including the sticky header.
+      // Convert each section's position to a scroll destination.
       const y = window.scrollY;
-      const start = header.offsetHeight;
       const end = document.documentElement.scrollHeight - window.innerHeight;
-      const a = Math.max(1, about.getBoundingClientRect().top + y - start);
-      const b = Math.max(a + 1, Math.min(end, contact.getBoundingClientRect().top + y - start));
-      const first = clamp(y / a);
-      const second = clamp((y - a) / (b - a));
-      const blend = second * second * (3 - 2 * second);
+      const start = header.offsetHeight;
+      const stop = (section: HTMLElement) => section.getBoundingClientRect().top + y - start;
+
+      const aboutY = Math.max(1, stop(about));
+      const portfolioY = Math.max(aboutY + 1, stop(portfolio));
+      const contactY = Math.max(portfolioY + 1, Math.min(end, stop(contact)));
+
+      const toAbout = clamp(y / aboutY);
+      const toPortfolio = clamp((y - aboutY) / (portfolioY - aboutY));
+      const toContact = clamp((y - portfolioY) / (contactY - portfolioY));
+      const stage = toAbout + toPortfolio + toContact;
+
+      // Only the About → Portfolio interval moves the center of the cloud.
+      const blend = toPortfolio * toPortfolio * (3 - 2 * toPortfolio);
       const mix = (from: number, to: number) => from + (to - from) * blend;
 
       const v = vortex.getBoundingClientRect();
       const m = mark.getBoundingClientRect();
       const x = mix(v.left + v.width / 2, m.left + m.width / 2);
-      const centerY = mix(v.top + y - a + v.height / 2, m.top + y - b + m.height / 2);
+      const centerY = mix(v.top + y - aboutY + v.height / 2, m.top + y - portfolioY + m.height / 2);
 
-      draw(w, h, first + second, x, centerY, mix(v.width, m.width));
+      draw(w, h, stage, x, centerY, mix(v.width, m.width));
     };
 
     const schedule = () => {
