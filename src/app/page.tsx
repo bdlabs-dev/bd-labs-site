@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Container from '@/components/layout/container';
 import LabField from './lab-field';
 import Portfolio from './portfolio';
+import ContactForm from './contact-form';
 import styles from './page.module.css';
 
 export default function Home() {
@@ -79,13 +80,13 @@ export default function Home() {
 
         <section aria-labelledby="contact-title" id="contact" className={styles.contact}>
           <Container>
-            <div id="monogram" className={styles.art} aria-hidden="true" />
             <div className={styles.copy}>
               <p className={styles.label}>04 / Contact</p>
               <h2 id="contact-title">Get in touch.</h2>
               <a className={styles.link} href="mailto:labs@bendonaldson.dev">
                 labs@bendonaldson.dev <span aria-hidden="true">↗</span>
               </a>
+              <ContactForm />
             </div>
           </Container>
         </section>
