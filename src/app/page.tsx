@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Container from '@/components/layout/container';
-import styles from './page.module.css';
 import LabField from './lab-field';
+import Portfolio from './portfolio';
+import styles from './page.module.css';
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
             </a>
             <nav aria-label="Main">
               <a href="#about">About</a>
+              <a href="#portfolio">Portfolio</a>
               <a href="#contact">Contact</a>
             </nav>
           </div>
@@ -50,7 +52,7 @@ export default function Home() {
           </Container>
           <div className={styles.guide} aria-hidden="true">
             <span>↓ Scroll to explore</span>
-            <span>Aperture · 01 / 03</span>
+            <span>Aperture · 01 / 04</span>
           </div>
         </section>
 
@@ -64,8 +66,8 @@ export default function Home() {
                   I start with a tool I wish I had. I build a small version and use it myself. It’s
                   how I find out where a new language or framework actually helps.
                 </p>
-                <a className={styles.link} href="#contact">
-                  Get in touch <span aria-hidden="true">↓</span>
+                <a className={styles.link} href="#portfolio">
+                  See the portfolio <span aria-hidden="true">↓</span>
                 </a>
               </div>
               <div id="vortex" className={styles.art} aria-hidden="true" />
@@ -73,11 +75,13 @@ export default function Home() {
           </Container>
         </section>
 
+        <Portfolio />
+
         <section aria-labelledby="contact-title" id="contact" className={styles.contact}>
           <Container>
             <div id="monogram" className={styles.art} aria-hidden="true" />
             <div className={styles.copy}>
-              <p className={styles.label}>03 / Contact</p>
+              <p className={styles.label}>04 / Contact</p>
               <h2 id="contact-title">Get in touch.</h2>
               <a className={styles.link} href="mailto:labs@bendonaldson.dev">
                 labs@bendonaldson.dev <span aria-hidden="true">↗</span>
