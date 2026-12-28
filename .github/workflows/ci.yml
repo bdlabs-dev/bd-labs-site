@@ -37,7 +37,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Check formatting, lint and types
-        run: exit 1
+        run: pnpm check
 
       - name: Build for production
         run: pnpm build
