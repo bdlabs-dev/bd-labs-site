@@ -1,4 +1,5 @@
 import { validateContact, type Contact } from '../../../lib/contact';
+import { reserveMessage } from './dedup';
 
 type Config = {
   redisUrl: string;
@@ -88,9 +89,18 @@ async function send(data: Contact, key: string, config: Config, http: typeof fet
     signal: AbortSignal.timeout(8000),
     cache: 'no-store',
   });
-  if (!response.ok) return false;
+  if (
+    response.status >= 400 &&
+    response.status < 500 &&
+    response.status !== 408 &&
+    response.status !== 409
+  ) {
+    return 'rejected' as const;
+  }
+  if (!response.ok) return 'uncertain' as const;
   const receipt = await response.json();
-  return typeof receipt?.id === 'string' && receipt.id.trim().length > 0;
+  if (typeof receipt?.id !== 'string' || !receipt.id.trim()) return 'uncertain' as const;
+  return 'accepted' as const;
 }
 
 export async function handleContact(request: Request, config: Config, http: typeof fetch) {
@@ -119,8 +129,26 @@ export async function handleContact(request: Request, config: Config, http: type
         { status: 429, headers: { 'Retry-After': String(windowSeconds) } },
       );
     }
-    if (!(await send(result.data, key, config, http))) return fail(503);
-    return Response.json({ ok: true });
+    const reservation = await reserveMessage(result.data, key, config, http);
+    if (reservation.status === 'replay') return Response.json({ ok: true });
+    if (reservation.status !== 'reserved') {
+      return Response.json({ ok: false, code: reservation.status }, { status: 409 });
+    }
+
+    let outcome: 'accepted' | 'rejected' | 'uncertain' = 'uncertain';
+    try {
+      outcome = await send(result.data, reservation.providerKey, config, http);
+    } catch {
+      // A network timeout cannot tell us whether the provider accepted the email.
+      outcome = 'uncertain';
+    }
+    try {
+      await reservation.finish(outcome);
+    } catch {
+      // Leave the expiring reservation alone. Never repeat a send during cleanup.
+      console.warn('Contact reservation could not be finalized');
+    }
+    return outcome === 'accepted' ? Response.json({ ok: true }) : fail(503);
   } catch {
     return fail(503);
   }

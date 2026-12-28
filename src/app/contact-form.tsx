@@ -65,6 +65,14 @@ export default function ContactForm() {
       }
 
       const reply = await response.json();
+      if (response.status === 409 && reply.code === 'duplicate') {
+        setStatus('You sent this message in the last minute. No second email was sent.');
+        return;
+      }
+      if (response.status === 409 && reply.code === 'busy') {
+        setStatus('This message is still being processed. Please wait a moment.');
+        return;
+      }
       if (response.status === 422 && reply.errors) {
         showErrors(form, reply.errors);
         return;

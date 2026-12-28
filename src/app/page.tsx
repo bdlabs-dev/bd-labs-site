@@ -52,8 +52,7 @@ export default function Home() {
             </div>
           </Container>
           <div className={styles.guide} aria-hidden="true">
-            <span>↓ Scroll to explore</span>
-            <span>Aperture · 01 / 04</span>
+            <span>01 / ↓ Scroll to explore</span>
           </div>
         </section>
 
