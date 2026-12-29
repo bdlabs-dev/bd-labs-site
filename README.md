@@ -1,81 +1,21 @@
-# BD Labs Website
+![BD Labs — Independent software studio](public/brand/bd-labs-social.png)
 
-The official website for BD Labs, an independent software
-development studio by Ben Donaldson.
+# Inside BD Labs
 
-The website introduces BD Labs, showcases software projects
-and experiments, and provides a way to get in touch.
+I’m Ben Donaldson. Most of my projects start with a tool I wish I had. I build a small version, use it for a while, and let that experience shape what comes next.
 
-## Technology Stack
+This repository contains the source for the BD Labs website, where I share those projects and experiments. I built the site with Next.js, React, TypeScript, and Tailwind CSS.
 
-- Next.js — React framework with App Router
-- React — User interface
-- TypeScript — Static type checking
-- Tailwind CSS — Styling
-- ESLint — Code quality
-- Prettier — Code formatting
-- pnpm — Package management
-- Vercel — Planned hosting platform
+## Behind the animation
 
-## Getting Started
+Scroll from About to Portfolio and **6,608 particles** come together to form the BD monogram. Scroll back and each particle retraces its path.
 
-### Prerequisites
+The [animation](src/app/field.ts) pairs each particle with a point on the [monogram](src/app/monogram-rows.json) by angle, so nearby particles tend to travel together. The [canvas](src/app/lab-field.tsx) uses your scroll position to decide where to draw them. If you prefer reduced motion, the background stays still.
 
-- Node.js 24.x
-- pnpm 12.31.0
+## Get in touch
 
-### Installation
+Curious about a project or have an idea to share? Email me at [labs@bendonaldson.dev](mailto:labs@bendonaldson.dev).
 
-Clone the repository.
+---
 
-```bash
-git clone https://github.com/bdlabs-dev/bd-labs-site.git
-cd bd-labs-site
-```
-
-Install dependencies.
-
-```bash
-pnpm install
-```
-
-Start the development server.
-
-```bash
-pnpm dev
-```
-
-Open [localhost:3000](http://localhost:3000) in your browser.
-
-## Available Scripts
-
-| Command             | Description                  |
-| ------------------- | ---------------------------- |
-| `pnpm dev`          | Start the development server |
-| `pnpm build`        | Create a production build    |
-| `pnpm start`        | Start the production server  |
-| `pnpm lint`         | Run ESLint                   |
-| `pnpm lint:fix`     | Fix supported lint issues    |
-| `pnpm format`       | Format project files         |
-| `pnpm format:check` | Check formatting             |
-| `pnpm typecheck`    | Check TypeScript types       |
-| `pnpm check`        | Run all code quality checks  |
-
-## Development Workflow
-
-1. Create or select an issue in Linear.
-2. Create a branch using the Linear issue identifier.
-3. Implement and validate the changes.
-4. Open a pull request linked to the Linear issue.
-5. Review and merge into `main`.
-
-Run the following commands before opening a pull request.
-
-```bash
-pnpm check
-pnpm build
-```
-
-## License
-
-Copyright © 2026 Ben Donaldson. All rights reserved.
+© 2026 Ben Donaldson. All rights reserved.
