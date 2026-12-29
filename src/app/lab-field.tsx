@@ -35,15 +35,16 @@ export default function LabField({ className }: { className: string }) {
 
     const draw = createField(context);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const shortScreen = window.matchMedia('(max-height: 30rem)');
     let frame = 0;
+    let previous: number[] = [];
 
-    const paint = () => {
-      frame = 0;
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      if (!w || !h) return;
-
+    const render = (...args: Parameters<typeof draw>) => {
+      const [w, h] = args;
       const scale = Math.min(window.devicePixelRatio || 1, 2);
+      const inputs = [scale, ...args];
+      if (inputs.every((value, i) => value === previous[i])) return;
+
       const width = Math.round(w * scale);
       const height = Math.round(h * scale);
       if (canvas.width !== width || canvas.height !== height) {
@@ -52,9 +53,18 @@ export default function LabField({ className }: { className: string }) {
       }
       context.setTransform(scale, 0, 0, scale, 0, 0);
       context.clearRect(0, 0, w, h);
+      draw(...args);
+      previous = inputs;
+    };
+
+    const paint = () => {
+      frame = 0;
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (!w || !h) return;
 
       if (reduce.matches || !vortex.offsetWidth) {
-        draw(w, h, 0, w / 2, h / 2, 0.3 * w);
+        render(w, h, 0, w / 2, h / 2, 0.3 * w);
         return;
       }
 
@@ -83,16 +93,19 @@ export default function LabField({ className }: { className: string }) {
       const x = mix(v.left + v.width / 2, m.left + m.width / 2);
       const centerY = mix(v.top + y - aboutY + v.height / 2, m.top + y - portfolioY + m.height / 2);
 
-      draw(w, h, stage, x, centerY, mix(v.width, m.width));
+      render(w, h, stage, x, centerY, mix(v.width, m.width));
     };
 
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(paint);
     };
+
     const updateMotion = () => {
       site.toggleAttribute('data-motion', !reduce.matches);
       window.removeEventListener('scroll', schedule);
-      if (!reduce.matches) window.addEventListener('scroll', schedule, { passive: true });
+      if (!reduce.matches && !shortScreen.matches) {
+        window.addEventListener('scroll', schedule, { passive: true });
+      }
       schedule();
     };
 
@@ -101,6 +114,7 @@ export default function LabField({ className }: { className: string }) {
     observer.observe(canvas);
     window.addEventListener('resize', schedule);
     reduce.addEventListener('change', updateMotion);
+    shortScreen.addEventListener('change', updateMotion);
     updateMotion();
 
     return () => {
@@ -109,6 +123,7 @@ export default function LabField({ className }: { className: string }) {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
       reduce.removeEventListener('change', updateMotion);
+      shortScreen.removeEventListener('change', updateMotion);
       site.removeAttribute('data-motion');
     };
   }, []);

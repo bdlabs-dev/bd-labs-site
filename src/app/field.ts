@@ -1,3 +1,5 @@
+import monogramRows from './monogram-rows.json';
+
 const { sin, cos, PI } = Math;
 const turn = 2 * PI;
 const colors = [
@@ -15,9 +17,25 @@ const colors = [
   '#f0fcff',
 ];
 
-// The original BD monogram in its 542 × 412 coordinate system.
-const monogram =
-  'M0 0H140C213 0 259 44 259 101C259 124 251 146 238 163C305 168 347 207 347 264C347 285 340 306 328 324H332C399 324 449 272 449 206C449 140 399 88 332 88H287C282 49 257 18 222 0H336C450 0 542 92 542 206S450 412 336 412H0ZM86 88V160H140C168 160 186 142 186 120C186 100 170 88 145 88ZM86 238V324H195C231 324 256 304 256 277C256 252 236 238 199 238Z';
+// Keep the staggered grid and original sampling order for angle sorting.
+const columns = [2, 4.6].map((start) => {
+  const xs: number[] = [];
+  for (let px = start; px < 542; px += 5.2) xs.push(px - 271);
+  return xs;
+});
+
+// Each pair of columns describes a filled span of the 542 × 412 BD mark.
+const targets: { dx: number; dy: number; angle: number }[] = [];
+for (const [row, spans] of monogramRows.entries()) {
+  const dy = 2 + row * 4.5 - 206;
+  const xs = columns[row % 2];
+  for (let i = 0; i < spans.length; i += 2) {
+    for (let col = spans[i]; col < spans[i + 1]; col++) {
+      const dx = xs[col];
+      targets.push({ dx, dy, angle: Math.atan2(dy, dx) });
+    }
+  }
+}
 
 function ease(value: number) {
   const t = Math.max(0, Math.min(1, value));
@@ -25,21 +43,25 @@ function ease(value: number) {
 }
 
 export function createField(ctx: CanvasRenderingContext2D) {
-  // Sample once, before applying the display's pixel ratio.
-  const path = new Path2D(monogram);
+  // Keep the staggered grid and original sampling order for angle sorting.
+  const columns = [2, 4.6].map((start) => {
+    const xs: number[] = [];
+    for (let px = start; px < 542; px += 5.2) xs.push(px - 271);
+    return xs;
+  });
+
+  // Each pair of columns describes a filled span of the 542 × 412 BD mark.
   const targets: { dx: number; dy: number; angle: number }[] = [];
-  ctx.save();
-  ctx.resetTransform();
-  for (let row = 0; row < 92; row++) {
-    const py = 2 + row * 4.5;
-    for (let px = 2 + (row % 2) * 2.6; px < 542; px += 5.2) {
-      if (!ctx.isPointInPath(path, px, py, 'evenodd')) continue;
-      const dx = px - 271;
-      const dy = py - 206;
-      targets.push({ dx, dy, angle: Math.atan2(dy, dx) });
+  for (const [row, spans] of monogramRows.entries()) {
+    const dy = 2 + row * 4.5 - 206;
+    const xs = columns[row % 2];
+    for (let i = 0; i < spans.length; i += 2) {
+      for (let col = spans[i]; col < spans[i + 1]; col++) {
+        const dx = xs[col];
+        targets.push({ dx, dy, angle: Math.atan2(dy, dx) });
+      }
     }
   }
-  ctx.restore();
 
   // A fixed seed keeps the same particles on every resize and reverse scroll.
   let seed = 1949134;
@@ -56,10 +78,19 @@ export function createField(ctx: CanvasRenderingContext2D) {
   // Pair nearby angles to keep the cloud's motion orderly.
   particles.sort((a, b) => a.angle - b.angle);
   targets.sort((a, b) => a.angle - b.angle);
-  const dots = particles.map((particle, i) => {
+  const dots = particles.map(({ a, v, depth, delay }, i) => {
     const { dx, dy } = targets[i];
     const tone = 6.1 - (4.9 * dy) / 412 + random() * 2.2 + 1.4 * cos(dx / 67 + dy / 117);
-    return { ...particle, dx, dy, tone, lane: Math.floor(random() * 6) / 10 + random() * 0.05 };
+    return {
+      a,
+      v,
+      depth,
+      delay,
+      dx,
+      dy,
+      tone,
+      lane: Math.floor(random() * 6) / 10 + random() * 0.05,
+    };
   });
   const batches = colors.map((): number[] => []);
 
@@ -125,6 +156,8 @@ export function createField(ctx: CanvasRenderingContext2D) {
 
     const spin = stage * 1.412;
     const rotation = spin * 0.85 - 0.68;
+    const cosRotation = cos(rotation);
+    const sinRotation = sin(rotation);
     const vortex = open * (1 - ease(stage - 1));
     ctx.globalAlpha = 0.38 * vortex;
     ctx.strokeStyle = '#549cff';
@@ -151,12 +184,13 @@ export function createField(ctx: CanvasRenderingContext2D) {
       const twist = a + 0.32 * sin(2 * a + v + 0.4 * spin);
       const b = v + 2 * a + spin;
       const r = 102 + 44 * cos(b) + 13 * cos(3 * a + 1.4 + spin) + 5 * sin(4 * a + 2 * v);
+      const sinTwist = sin(twist);
       const u = r * cos(twist);
-      const w = r * sin(twist) * 0.78 + 29 * sin(b) + 15 * sin(2 * a + spin);
-      const z = r * sin(twist) * 0.45 - 43 * sin(b);
+      const w = r * sinTwist * 0.78 + 29 * sin(b) + 15 * sin(2 * a + spin);
+      const z = r * sinTwist * 0.45 - 43 * sin(b);
       const scale = (size / 345) * (1 + z * 0.0015);
-      const vx = (u * cos(rotation) - w * sin(rotation)) * scale;
-      const vy = (u * sin(rotation) + w * cos(rotation)) * scale;
+      const vx = (u * cosRotation - w * sinRotation) * scale;
+      const vy = (u * sinRotation + w * cosRotation) * scale;
       const drift = size * 0.43 * mark * (1 - mark);
       const px =
         x +
