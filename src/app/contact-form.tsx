@@ -164,7 +164,7 @@ export default function ContactForm() {
       </div>
 
       <div className={styles.actions}>
-        <button type="submit" disabled={sending}>
+        <button type="submit" aria-disabled={sending}>
           {sending ? 'Sending…' : 'Send message'} <span aria-hidden="true">↗</span>
         </button>
         <p role="status" aria-atomic="true">
