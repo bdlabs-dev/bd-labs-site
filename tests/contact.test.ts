@@ -9,7 +9,7 @@ const config = {
   client: '192.0.2.1',
 };
 const valid = { email: 'reader@example.org', message: 'A private question' };
-const key = '450b8721-2176-4d01-a1c2-b07e31c2fb84';
+const key = crypto.randomUUID();
 type Scenario =
   'accepted' | 'limited' | 'redis-down' | 'rejected' | 'timeout' | 'missing-id' | 'claim-down';
 
