@@ -39,7 +39,7 @@ export default function Home() {
         <section aria-labelledby="intro" className={styles.hero}>
           <Container>
             <div className={styles.copy}>
-              <p className={styles.label}>BD-4 preview deployment</p>
+              <p className={styles.label}>Independent software studio</p>
               <h1 id="intro">
                 Inside <span>BD Labs.</span>
               </h1>
