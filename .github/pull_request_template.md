@@ -15,6 +15,7 @@ Closes BD-
 - [ ] Code quality checks pass
 - [ ] Production build succeeds
 - [ ] Changes tested locally
+- [ ] Vercel preview verified, if applicable
 
 ## Screenshots
 
