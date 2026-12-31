@@ -171,6 +171,12 @@ export default function ContactForm() {
           {status}
         </p>
       </div>
+      <p className={styles.privacyNote}>
+        I use your information to reply to your inquiry.{' '}
+        <a href="/privacy" target="_blank" rel="noopener">
+          Privacy Policy (opens in a new tab)
+        </a>
+      </p>
     </form>
   );
 }

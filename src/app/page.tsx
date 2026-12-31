@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import SiteFrame from './site-frame';
 import Container from '@/components/layout/container';
 import LabField from './lab-field';
 import Portfolio from './portfolio';
@@ -7,32 +7,7 @@ import styles from './page.module.css';
 
 export default function Home() {
   return (
-    <div className={styles.site} id="top">
-      <a className={styles.skip} href="#main">
-        Skip to content
-      </a>
-
-      <header className={styles.header}>
-        <Container>
-          <div className={styles.bar}>
-            <a href="#top" aria-label="BD Labs home">
-              <Image
-                className={styles.logo}
-                src="/brand/bd-labs-dark.svg"
-                alt="BD Labs"
-                width={125}
-                height={28}
-              />
-            </a>
-            <nav aria-label="Main">
-              <a href="#about">About</a>
-              <a href="#portfolio">Portfolio</a>
-              <a href="#contact">Contact</a>
-            </nav>
-          </div>
-        </Container>
-      </header>
-
+    <SiteFrame home>
       <LabField className={styles.field} />
 
       <main id="main" tabIndex={-1}>
@@ -90,17 +65,6 @@ export default function Home() {
           </Container>
         </section>
       </main>
-
-      <footer>
-        <Container>
-          <div className={styles.bar}>
-            <span>BD Labs · Ben Donaldson</span>
-            <a href="#top">
-              Back to top <span aria-hidden="true">↑</span>
-            </a>
-          </div>
-        </Container>
-      </footer>
-    </div>
+    </SiteFrame>
   );
 }
