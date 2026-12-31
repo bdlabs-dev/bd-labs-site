@@ -581,3 +581,41 @@
     display: none;
   }
 }
+
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 1.5rem;
+}
+
+.privacyNote {
+  grid-column: 1 / -1;
+  color: var(--copy);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.site .privacyNote a,
+.site .footerLinks a:first-child {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site .privacyNote a {
+  display: inline;
+}
+
+@media (max-width: 30rem) {
+  .site {
+    --footer: 5rem;
+  }
+
+  .site footer .bar {
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 0.75rem;
+  }
+}
