@@ -1,0 +1,63 @@
+.missing {
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: calc(var(--screen) - var(--header) - var(--footer));
+  padding-block: clamp(2rem, 6vh, 5rem);
+  text-align: center;
+  background: radial-gradient(ellipse 54rem 28rem at 50% 33%, #0a35804d, transparent);
+}
+
+.figure {
+  width: min(100%, 34rem, 78vh);
+  aspect-ratio: 600 / 272;
+  margin: 0 auto clamp(1.25rem, 3vh, 2rem);
+  background: url('/brand/bd-labs-404.svg') center / contain no-repeat;
+}
+
+.missing h1 {
+  font-size: clamp(2.15rem, 5.4vw, 4.5rem);
+}
+
+.missing p {
+  max-width: 46ch;
+  margin: 1rem auto 0;
+  color: var(--copy);
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+
+.actions .home {
+  gap: 0.6rem;
+  padding: 0.8rem 1.35rem;
+  border-radius: 99rem;
+  color: #071731;
+  background: white;
+}
+
+.actions .home:hover {
+  background: #dbeaff;
+  text-decoration: none;
+}
+
+.actions .report {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.actions .report:hover {
+  color: white;
+}
